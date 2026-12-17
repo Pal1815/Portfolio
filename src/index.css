@@ -1,0 +1,150 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   THEME COLOR SYSTEM — Midnight Silicon & Neural Copper
+   Deep Indigo-Obsidian, Silicon Copper-Amber, Precision Sapphire & Alabaster
+   ========================================================================== */
+:root {
+  --color-primary: #f59e0b;
+  --color-secondary: #38bdf8;
+  --color-bg: #070b14;
+  --color-surface: #0e1525;
+  --color-text: #f8fafc;
+  --color-accent: #fbbf24;
+
+  --color-on-primary: #070b14;
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 88%, #ffffff);
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 13%, transparent);
+  --color-primary-glow: color-mix(in srgb, var(--color-primary) 30%, transparent);
+
+  --color-secondary-soft: color-mix(in srgb, var(--color-secondary) 14%, transparent);
+  --color-secondary-glow: color-mix(in srgb, var(--color-secondary) 28%, transparent);
+
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
+
+  --color-surface-elevated: #141e33;
+  --color-surface-glass: rgba(14, 21, 37, 0.88);
+
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-border-hover: rgba(245, 158, 11, 0.55);
+
+  --color-selection-bg: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  --color-focus-ring: var(--color-primary);
+
+  --gradient-accent: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 45%,
+    var(--color-secondary) 100%
+  );
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(245, 158, 11, 0.28);
+    border-radius: 9999px;
+    border: 2px solid var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
+
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-underline:hover::after,
+.link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.tilt-card-wrapper {
+  perspective: 1000px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
